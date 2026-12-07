@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101513">
+<title>Guía de expansiones · Metroid Prime Remastered</title>
+<style>
+:root{color-scheme:dark;--bg:#101513;--panel:#1a211d;--panel-dark:#151c18;--line:#344039;--text:#f5f1e6;--muted:#b5bfb4;--lime:#d6ed95;--amber:#f7cc89;--energy:#99ded3;--bomb:#d8bff6;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.5}
+button,input,select{font:inherit}
+button,select,summary{cursor:pointer}
+button,input,select{color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+button{border:1px solid var(--line);border-radius:8px;background:var(--panel-dark)}
+button:hover,select:hover{border-color:var(--muted)}
+a{color:var(--lime);text-underline-offset:3px}
+[hidden]{display:none!important}
+.shell{width:min(1320px,calc(100% - 48px));margin:auto}
+.masthead{padding:24px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.82rem;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:var(--lime)}
+.brand-mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid #839568;transform:rotate(45deg);border-radius:5px}
+.brand-mark::after{content:"";width:7px;height:7px;background:var(--lime);border-radius:1px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:42px clamp(22px,4vw,55px);border:1px solid #495749;border-radius:20px;background:linear-gradient(100deg,#273729,#1b2922 62%,#25392c)}
+.hero::before{position:absolute;z-index:-1;content:"";inset:-65% -15% -70% 45%;opacity:.43;transform:rotate(-16deg);background:repeating-radial-gradient(ellipse at 55% 48%,transparent 0 21px,#617b5a 22px 23px,transparent 24px 32px);mask-image:linear-gradient(90deg,transparent,#000 50%)}
+.eyebrow{font-size:.85rem;letter-spacing:.095em;text-transform:uppercase;color:var(--lime);font-weight:760;margin:0 0 10px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.3rem,5vw,4.6rem);line-height:1.03;letter-spacing:-.062em;margin-bottom:15px;max-width:13ch}
+.intro{color:#d4dfd3;max-width:52ch;margin-bottom:0}
+.progress-block{display:grid;justify-items:center;text-align:center;min-width:155px;gap:10px;font-size:.88rem;color:#dbe5d9}
+.ring{--angle:0%;width:124px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) var(--angle),#4f6455 0);padding:5px;box-shadow:0 0 0 6px #24352bd9}
+.ring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:var(--text);background:#202f26;font-size:1.45rem;font-weight:780;font-variant-numeric:tabular-nums}
+.workspace{display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.sidebar{display:grid;gap:14px}
+.side-panel,.catalog{background:var(--panel-dark);border:1px solid var(--line);border-radius:14px}
+.side-panel{padding:15px}
+.side-panel h2,.equipment>summary{font-size:1rem;margin:0 0 11px;font-weight:760}
+.zone-list{display:grid;gap:4px}
+.zone-button{display:flex;align-items:center;gap:9px;justify-content:space-between;text-align:left;background:transparent;border-color:transparent;padding:8px 9px;min-height:40px;font-size:.9rem;color:var(--muted)}
+.zone-button span{font-variant-numeric:tabular-nums;font-size:.78rem;white-space:nowrap}
+.zone-button[aria-pressed=true]{background:#334333;border-color:#647a55;color:#f3ffdc}
+.equipment>summary{margin:0;color:var(--text)}
+.equipment[open]>summary{margin-bottom:12px}
+.count-small{font-weight:600;color:var(--muted);font-size:.78rem;margin-left:5px}
+.skill-group{border:0;padding:0;margin:0 0 12px;min-width:0}
+.skill-group legend{color:var(--muted);font-size:.79rem;margin-bottom:4px;padding:0}
+.skill-option{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;font-size:.9rem}
+input[type=checkbox]{accent-color:var(--lime);width:17px;height:17px;flex:none;margin:0}
+.skill-option:has(input:checked){color:var(--lime)}
+.inventory-clear{padding:6px 9px;font-size:.85rem}
+.catalog{padding:clamp(14px,2vw,24px)}
+.catalog h2{font-size:clamp(1.55rem,3vw,2.45rem);letter-spacing:-.045em;line-height:1.13;margin-bottom:4px}
+.muted,.result-count{color:var(--muted)}
+.result-count{margin:0;font-size:.9rem}
+.filters{display:grid;grid-template-columns:minmax(130px,1fr) minmax(130px,.65fr) minmax(130px,.65fr);gap:10px;margin:17px 0 12px}
+.control{display:grid;gap:4px;font-size:.83rem;color:var(--muted);min-width:0}
+.control input,.control select{width:100%;min-height:43px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 10px;color:var(--text)}
+.control select{appearance:none;padding-right:29px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 14px) 53%,calc(100% - 9px) 53%;background-size:5px 5px;background-repeat:no-repeat}
+.scope-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--muted);font-size:.86rem;margin-bottom:18px}
+.scope-row label{display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--text)}
+.scope-note{flex-basis:100%;margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.zone-heading{grid-column:1/-1;margin:15px 0 0;color:var(--lime);font-size:1.12rem}
+.zone-heading:first-child{margin-top:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card[data-status=ready]{border-color:#61774d}
+.card[data-status=done]{border-color:#435c50}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 10px;flex-wrap:wrap}
+.kind{font-size:.77rem;color:var(--amber);display:inline-flex;gap:7px;align-items:center;font-weight:750}
+.kind::before{content:"";width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
+.kind.energy{color:var(--energy)}
+.kind.power{color:var(--bomb)}
+.status{font-size:.76rem;padding:2px 7px;border-radius:5px;background:#303b34;color:#d1dbd2}
+.status.ready{background:#34472d;color:var(--lime)}
+.status.done{background:#29443a;color:#a9e5d1}
+.card h3{margin:0;font-size:1.13rem;line-height:1.23;overflow-wrap:anywhere}
+.card p{font-size:.93rem;margin:0}
+.card .route{font-size:.83rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:.75rem;padding:3px 6px;border:1px solid #4c6552;border-radius:5px;color:#cfe1ca}
+.chip.missing{color:#f4cf9d;border-color:#775c3f}
+.source-link{display:inline-flex;align-self:flex-start;align-items:center;flex-wrap:wrap;gap:2px 7px;min-height:34px;padding:4px 0;font-size:.88rem;font-weight:650}
+.source-link span{color:var(--muted);font-size:.8rem;font-weight:500}
+.source-link:hover{color:#f0ffca}
+.pickup{margin-top:auto;padding-top:9px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;cursor:pointer;font-size:.88rem;min-height:35px}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:9px;text-align:center;padding:28px 15px;color:var(--muted)}
+.empty button{padding:7px 12px;color:var(--text)}
+.footer{display:flex;flex-wrap:wrap;gap:7px 15px;padding:24px 0 32px;color:var(--muted);font-size:.85rem}
+@media(max-width:1020px){.workspace{grid-template-columns:222px minmax(0,1fr);gap:16px}}
+@media(max-width:830px){.cards{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.control:first-child{grid-column:1/-1}}
+@media(max-width:680px){.shell{width:calc(100% - 24px)}.masthead{padding:15px 0;font-size:.74rem}.hero{padding:22px 16px;gap:12px;border-radius:13px}.hero::before{left:20%}h1{font-size:clamp(1.9rem,7vw,3.1rem)}.intro{font-size:.93rem}.progress-block{min-width:0;max-width:82px;font-size:.75rem}.ring{width:67px;padding:3px;box-shadow:0 0 0 4px #24352bd9}.ring span{font-size:.92rem}.workspace{display:block;margin-top:14px}.sidebar{gap:8px;margin-bottom:12px}.side-panel{padding:10px}.zone-list{grid-template-columns:repeat(2,minmax(0,1fr))}.zone-button{padding:6px 7px;line-height:1.2;font-size:.82rem}.catalog{padding:12px}.footer{padding-top:16px}}
+@media(prefers-reduced-motion:no-preference){button,.card{transition:border-color .14s,background-color .14s}}
+</style>
+</head>
+<body>
+<header class="shell masthead">
+  <span class="brand"><span class="brand-mark" aria-hidden="true"></span> Tallon IV</span>
+  <span>Metroid Prime Remastered</span>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="title">
+    <div><p class="eyebrow">Guía de Metroid Prime Remastered</p>
+    <h1 id="title">Expansiones de Tallon IV</h1>
+    <p class="intro">Marca tus habilidades y elige una zona para ver qué puedes recoger, dónde está y qué te falta.</p></div>
+    <div class="progress-block">
+      <div id="progress" class="ring"><span id="progress-value">0 / 69</span></div>
+      <span>objetos recogidos</span>
+    </div>
+  </section>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Zona e inventario">
+      <nav class="side-panel" aria-labelledby="zones-title">
+        <h2 id="zones-title">Zonas</h2>
+        <div class="zone-list" id="zones"></div>
+      </nav>
+      <details class="side-panel equipment" id="equipment" open>
+        <summary>Mis habilidades <span class="count-small" id="skill-count"></span></summary>
+        <div id="skills"></div>
+        <button type="button" id="clear-skills" class="inventory-clear">Desmarcar habilidades</button>
+      </details>
+    </aside>
+    <section class="catalog" aria-labelledby="zone-title">
+      <h2 id="zone-title">Chozo Ruins</h2>
+      <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+      <form class="filters" id="filters" role="search">
+        <label class="control" for="query">Buscar sala<input id="query" type="search" placeholder="Ej. Main Plaza" autocomplete="off"></label>
+        <label class="control" for="type">Tipo<select id="type"><option value="all">Todos los tipos</option><option value="m">Misiles</option><option value="e">Tanques de energía</option><option value="p">Bombas de energía</option></select></label>
+        <label class="control" for="status">Estado<select id="status"><option value="all">Todos los estados</option><option value="ready">Disponibles</option><option value="locked">Requieren equipo</option><option value="done">Recogidos</option><option value="pending">Sin recoger</option></select></label>
+      </form>
+      <div class="scope-row">
+        <label for="include-route"><input id="include-route" type="checkbox" checked> Incluir equipo del recorrido habitual</label>
+        <p class="scope-note">Desmárcalo si ya puedes llegar a la sala. La guía usa el recorrido habitual y da por hecho que completas los combates y mecanismos descritos.</p>
+      </div>
+      <div id="cards" class="cards"></div>
+      <noscript>Activa JavaScript en tu navegador para usar los filtros.</noscript>
+    </section>
+  </div>
+</main>
+<footer class="shell footer">
+  <span>El progreso se guarda en este navegador.</span>
+  <a href="https://omegametroid.com/metroid-prime-walkthrough/missile-expansions-by-area/">Omega Metroid · Misiles</a>
+  <a href="https://omegametroid.com/metroid-prime-walkthrough/energy-tanks/">Omega Metroid · Tanques</a>
+  <a href="https://omegametroid.com/metroid-prime-walkthrough/power-bomb-expansions/">Omega Metroid · Bombas</a>
+  <a href="https://www.thegamer.com/metroid-prime-remastered-energy-tanks-locations/">TheGamer · Tanques</a>
+</footer>
+<script>
+const catalogSource = `
+m1|chozo|Hive Totem|||Vence a Hive Mecha para recuperar el Lanzamisiles. Esta primera recogida te deja con capacidad para 5 misiles.
+m2|tallon|Landing Site|morph||Entra como Morfosfera por el túnel pequeño detrás de la nave de Samus.
+m3|chozo|Burn Dome|bomb||Tras vencer al Incinerator Drone, pon una bomba en el muro de arenisca del canal y rueda por el hueco.
+m4|chozo|Watery Hall Access|missile||Entre las dos rampas, dispara un misil al muro quebradizo del costado.
+m5|chozo|Dynamo|missile|bomb|Abre con una bomba el túnel de Watery Hall que lleva a Dynamo. Allí, rompe la rejilla con un misil.
+m6|chozo|Ruined Nursery|bomb||Rompe primero el bloque de arenisca de abajo. Luego entra por el acceso superior y abre camino con bombas.
+m7|chozo|Ruined Gallery|missile||Desde el estanque, localiza la pared agrietada junto a los Blastcaps y ábrela con un misil.
+m8|chozo|Ruined Gallery|morph||Busca el hueco pequeño del muro este. Usa el salto de Morfosfera para entrar.
+m9|chozo|Vault|bomb|missile|Pon una bomba en cada uno de los tres cierres de la jaula. Usa un salto doble con bombas para alcanzar el de arriba.
+m10|magmoor|Storage Cavern|morph|varia|Entra por la abertura baja de Triclops Pit y rueda bajo la rejilla hasta dar con la puerta de Storage Cavern.
+m11|tallon|Transport Tunnel B||varia|Mira debajo del puente del túnel que conecta con el ascensor a Magmoor Caverns.
+m12|magmoor|Fiery Shores|bomb|varia|Abre con bombas los obstáculos y sigue la pista estrecha suspendida sobre el magma.
+m13|phendrana|Research Lab Aether|morph|varia jump wave|Desde el nivel intermedio, sube al borde de la tubería y cruza el conducto rodando.
+m14|phendrana|Research Lab Hydra|super|varia jump wave|En la plataforma superior, rompe la columna de cordita con un supermisil.
+m15|chozo|Main Plaza|super||Desde una plataforma alta, dispara un supermisil a la parte deteriorada del árbol grande y salta al hueco.
+m16|chozo|Main Plaza|boost||Acelera de un lado al otro de la rampa en U hasta alcanzar la repisa.
+m17|chozo|Ruined Shrine|bomb||En el foso donde estaba el Plated Beetle, abre el muro de arenisca con una bomba.
+m18|chozo|Ruined Shrine|boost||En la rampa en U antes del foso, toma impulso hacia la repisa que tiene un túnel.
+m19|chozo|Ruined Fountain|spider|varia|Ponte como Morfosfera sobre el chorro central y engánchate al riel de arriba. Si el agua sigue contaminada, derrota antes a Flaahgra.
+m20|chozo|Gathering Hall|jump bomb||Sube al punto más alto con el salto doble y vuela la rejilla del conducto con una bomba.
+m21|chozo|Crossway|super boost spider bomb||Destruye el adorno de cordita y escanea el panel. Activa con bombas las ranuras de ambos lados de la rampa y toma el pistón.
+m22|tallon|Overgrown Cavern||ice|Usa el ascensor este de Chozo Ruins, cerca de Reflecting Pool. La expansión está a la vista en el túnel de Tallon.
+m23|tallon|Frigate Crash Site|gravity||Sumérgete junto a la fragata y sube a la plataforma que sobresale del fondo.
+m24|tallon|Biohazard Containment|super|gravity wave thermal|En la fragata hundida, localiza la compuerta de cordita bajo el agua y ábrela con un supermisil.
+m25|mines|Main Quarry|spider|ice gravity wave thermal|Escanea el control superior de la grúa. Una vez alineada, recorre su riel magnético.
+m26|mines|Elite Research|boost|ice gravity wave thermal|Gira el cañón con la Turbosfera hacia la pared con 8 % de integridad. Escanea el control para disparar y sube al hueco.
+m27|mines|Elite Control Access|charge|ice gravity wave thermal|Dispara un tiro cargado a la caja explosiva junto al conducto. Salta al hueco que deja.
+m28|mines|Phazon Processing Center|power|ice gravity wave thermal|Desde el extremo del puente derecho baja a la plataforma inferior y usa una bomba de energía contra la pared.|xray
+m29|mines|Security Access A|power|ice gravity wave thermal|Deja una bomba de energía junto a la rejilla de bendizio y entra en el hueco.
+m30|tallon|Life Grove Tunnel|boost bomb|power ice|Usa la rampa en U para subir a la parte alta del bucle. Pon una bomba en el centro del suelo y cae por la abertura.
+m31|tallon|Great Tree Chamber|jump|ice spider boost|En Great Tree Hall, mira dónde salpica la lluvia sobre la plataforma invisible y úsala para saltar a la puerta de la cámara.|xray
+m32|mines|Metroid Quarantine A|xray power spider|ice gravity wave thermal|Rompe las barreras de bendizio con bombas de energía. Sigue el riel y localiza con el visor la plataforma móvil.
+m33|mines|Fungal Hall Access|morph|ice gravity wave thermal power spider xray|Rueda bajo el hongo de la parte baja. Puedes cruzar rápido con suficiente energía, aunque el phazon te hará daño.|phazon
+m34|mines|Fungal Hall B|bomb|ice gravity wave thermal power spider xray|Pon una bomba en el suelo, justo debajo de la puerta roja al fondo de la sala.
+m35|mines|Metroid Quarantine B|super|ice gravity wave thermal power spider xray plasma|Rompe con un supermisil la columna de cordita que oculta la expansión.
+m36|phendrana|Frost Cave|grapple missile|varia jump wave spider|Balancéate al otro extremo y derriba la estalactita con un misil. Métete por el agujero que abre en el hielo.|gravity
+m37|phendrana|Gravity Chamber|plasma grapple|varia jump wave spider|Derrite el hielo del techo para liberar el punto de enganche. Úsalo para alcanzar la repisa.
+m38|phendrana|Quarantine Monitor|grapple morph|varia wave jump spider|Desde el lado de South Quarantine Tunnel, engánchate al techo de Quarantine Cave y entra rodando en el conducto.
+m39|phendrana|Ice Ruins East|plasma|varia|Derrite la placa de hielo en la esquina baja de la sala.
+m40|phendrana|Ice Ruins East|spider|varia|Sube a la repisa alta y sigue el riel magnético.
+m41|phendrana|Phendrana Shorelines|plasma|varia|Funde la placa de hielo que hay junto al acceso a la estación de guardado.
+m42|phendrana|Phendrana Shorelines|spider super|varia|Destruye la estatua de cordita cerca de Temple Entryway y súbete al riel que deja al descubierto.
+m43|magmoor|Triclops Pit|xray super|varia jump|Localiza tres plataformas invisibles con el visor. Desde la última, dispara un supermisil a la columna rocosa.
+m44|chozo|Watery Hall|gravity||Sumérgete y sigue el paso bajo el agua hasta poder saltar a la repisa de la expansión.
+m45|chozo|Dynamo|spider|bomb|Abre el paso desde Watery Hall y trepa por el riel magnético de Dynamo.
+m46|chozo|Furnace|power boost spider||Vuela el piso de bendizio con una bomba de energía. Usa la rampa expuesta para engancharte a los rieles del techo.
+m47|chozo|Training Chamber Access|morph|wave grapple|Desde Magma Pool, busca el árbol junto a la puerta y rueda por el túnel escondido en el tronco.
+m48|chozo|Main Plaza|grapple|wave boost bomb|Desde la salida de Piston Tunnel, engánchate al punto alto y balancéate hasta la repisa al otro lado de la plaza.
+m49|tallon|Root Cave|xray grapple|jump|Sube usando los puntos de enganche y los apoyos invisibles. La expansión está tras el follaje cerca de la parte alta.
+m50|tallon|Arbor Chamber|plasma|xray grapple jump|Sube por Root Cave con el visor y el rayo de enganche. Entra por la puerta roja de arriba.
+e1|chozo|Transport Access North|missile||Después de Hive Mecha, quita con un misil el escudo de la puerta detrás del jefe. El tanque está en el pasillo.
+e2|chozo|Furnace|morph|bomb|Activa las tres ranuras de Energy Core con bombas. Entra a Furnace por el acceso oeste y rueda por el conducto al tanque.
+e3|chozo|Main Plaza||missile bomb|Desde Transport Access North cruza el túnel de Morfosfera hasta el ascensor norte de Magmoor. Sigue por Vault y Plaza Access hasta el balcón.
+e4|magmoor|Transport Tunnel A|bomb|varia|Entre Monitoring Station y el ascensor a Phendrana, encadena saltos dobles con bombas para subir por tres desniveles.
+e5|phendrana|Ruined Courtyard|boost bomb|varia jump wave|Activa ambos propulsores con la Turbosfera y pon una bomba en la ranura azul. Cruza las plataformas flotantes antes de que baje el agua.
+e6|phendrana|Research Lab Aether|missile|varia jump wave|En el piso inferior, rompe de un misil la cápsula de vidrio que contiene el tanque.
+e7|magmoor|Magmoor Workstation|thermal wave morph|varia|Localiza y activa los tres conductos. Rueda por el canal enfriado, escanea los dos paneles por turnos y alcanza el tercer canal antes de que se agote el tiempo.
+e8|tallon|Cargo Freight Lift to Deck Gamma|missile|wave thermal|Tras cruzar Reactor Access en la fragata hundida, rompe la rejilla del ascensor de carga con un misil.|gravity
+e9|tallon|Hydro Access Tunnel|gravity bomb|wave thermal|En el conducto sumergido, coloca cada bomba a media subida para que detone cuando bajes hacia ella. Así ganas altura hasta llegar al tanque.
+e10|mines|Ventilation Shaft|power|ice gravity wave thermal|Pon una bomba de energía frente al ventilador bajo. Cruza el conducto y escanea el panel para que el aire rompa la otra rejilla.
+e11|mines|Processing Center Access|plasma|ice gravity wave thermal power spider xray phazon|Tras vencer al Pirata Omega, sube en el elevador de Elite Quarters y cruza la puerta roja para encontrar el tanque.
+e12|phendrana|Transport Access|plasma|varia|Derrite el bloque de hielo que encierra el tanque.
+e13|chozo|Hall of the Elders|ice bomb|spider wave|Dispara a la ranura blanca y actívala con una bomba. Métete como Morfosfera en las manos de la estatua.
+e14|chozo|Training Chamber|boost bomb spider|wave grapple|Tras despejar la sala, usa la rampa en U para activar la ranura que libera el pistón. Súbete antes de que baje y engánchate al riel.
+p1|mines|Central Dynamo|bomb|ice gravity wave thermal spider|Derrota al Cloaked Drone y atraviesa el laberinto de Morfosfera. Es la primera recogida de bombas de energía y habilita su uso.
+p2|phendrana|Security Cave|grapple morph|varia jump wave spider|Engánchate a los puntos de Phendrana’s Edge hasta la parte alta y rueda por el túnel que lleva a Security Cave.
+p3|phendrana|Ice Ruins West|plasma|varia|Derrite el hielo del techo de una estructura al fondo y déjate caer por la abertura.
+p4|magmoor|Fiery Shores|power|varia jump|Desde Warrior Shrine, pon una bomba de energía a los pies de la estatua Chozo y baja por el pasaje que se abre.
+p5|chozo|Magma Pool|grapple power|wave|Cruza el magma con el rayo de enganche y detona una bomba de energía junto a la pared del otro lado.
+`;
+const zones = {
+  chozo: "Chozo Ruins", tallon: "Tallon Overworld", magmoor: "Magmoor Caverns",
+  phendrana: "Phendrana Drifts", mines: "Phazon Mines"
+};
+const types = {
+  m: ["Misiles · +5", "missile"], e: ["Tanque de energía · +100", "energy"],
+  p: ["Bombas de energía · +1", "power"]
+};
+const guideSources = {
+  m: {
+    name: "Omega Metroid",
+    url: "https://omegametroid.com/metroid-prime-walkthrough/missile-expansions-by-area/",
+    anchor: id => `missile-expansion-${id.slice(1)}`
+  },
+  e: {
+    name: "TheGamer",
+    url: "https://www.thegamer.com/metroid-prime-remastered-energy-tanks-locations/",
+    anchors: {
+      e1: "chozo-ruins-transport-access-north",
+      e2: "chozo-ruins-furnace",
+      e3: "chozo-ruins-main-plaza",
+      e4: "magmoor-caverns-transport-tunnel-a",
+      e5: "phendrana-drifts-ruined-courtyard",
+      e6: "phendrana-drifts-research-lab-aether",
+      e7: "magmoor-caverns-magmoor-workstation",
+      e8: "tallon-overworld-reactor-access",
+      e9: "tallon-overworld-hydro-access-tunnel",
+      e10: "phazon-mines-ventilation-shaft",
+      e11: "phazon-mines-level-3-processing-center-access",
+      e12: "phendrana-drifts-transport-access",
+      e13: "chozo-ruins-hall-of-the-elders",
+      e14: "chozo-ruins-training-chamber"
+    }
+  },
+  p: {
+    name: "Omega Metroid",
+    url: "https://omegametroid.com/metroid-prime-walkthrough/power-bomb-expansions/",
+    anchor: id => `power-bomb-expansion-${id.slice(1)}`
+  }
+};
+const groups = {
+  "Armas": {
+    missile: ["Lanzamisiles", "Missile Launcher"], charge: ["Rayo Recarga", "Charge Beam"],
+    wave: ["Rayo Ondas", "Wave Beam"], super: ["Supermisiles", "Super Missiles", ["missile","charge"]],
+    ice: ["Rayo Hielo", "Ice Beam"], plasma: ["Rayo Plasma", "Plasma Beam"]
+  },
+  "Morfosfera y movimiento": {
+    morph: ["Morfosfera", "Morph Ball"], bomb: ["Bombas de Morfosfera", "Morph Ball Bombs", ["morph"]],
+    boost: ["Turbosfera", "Boost Ball", ["morph"]], spider: ["Aracnosfera", "Spider Ball", ["morph"]],
+    power: ["Bombas de energía", "Power Bombs", ["morph"]], jump: ["Salto espacial", "Space Jump Boots"],
+    grapple: ["Rayo de enganche", "Grapple Beam"]
+  },
+  "Trajes y visores": {
+    varia: ["Traje climático", "Varia Suit"], gravity: ["Traje gravitatorio", "Gravity Suit"],
+    phazon: ["Traje de Phazon", "Phazon Suit"], thermal: ["Visor térmico", "Thermal Visor"],
+    xray: ["Visor de rayos X", "X-Ray Visor"]
+  }
+};
+const skills = Object.assign({}, ...Object.values(groups));
+const split = value => value ? value.split(" ") : [];
+const catalog = catalogSource.trim().split("\n").map(line => {
+  const [id, zone, room, local, route, tip, optional] = line.split("|");
+  return {id, zone, room, local:split(local), route:split(route), tip, optional:split(optional), type:id[0]};
+});
+const storageKey = "tallon-iv-expansiones-v1";
+const $ = id => document.getElementById(id);
+const read = () => {
+  try { return JSON.parse(localStorage.getItem(storageKey)) || {}; }
+  catch { return {}; }
+};
+const stored = read();
+const selected = new Set(Array.isArray(stored.skills) ? stored.skills.filter(id => Object.hasOwn(skills,id)) : []);
+const collected = new Set(Array.isArray(stored.collected) ? stored.collected.filter(id => catalog.some(item => item.id === id)) : []);
+let zone = stored.zone === "all" || Object.hasOwn(zones, stored.zone) ? stored.zone : "chozo";
+$("include-route").checked = stored.includeRoute !== false;
+if (matchMedia("(max-width: 680px)").matches) $("equipment").open = false;
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({
+      skills:[...selected], collected:[...collected], zone, includeRoute:$("include-route").checked
+    }));
+  } catch {
+    document.querySelector(".footer span").textContent = "El navegador no permite guardar el progreso. Los cambios duran hasta que cierres la página.";
+  }
+}
+function setSkill(id, enabled) {
+  if (enabled) {
+    selected.add(id);
+    for (const dependency of skills[id][2] || []) setSkill(dependency, true);
+  } else {
+    selected.delete(id);
+    for (const [dependent, skill] of Object.entries(skills)) {
+      if (skill[2]?.includes(id) && selected.has(dependent)) setSkill(dependent, false);
+    }
+  }
+}
+const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const words = ids => ids.map(id => skills[id][0]).join(", ");
+const requirements = (item, includeRoute) => [...new Set([...item.local, ...(includeRoute ? item.route : [])])];
+const stateOf = (item, includeRoute) => {
+  if (collected.has(item.id)) return "done";
+  return requirements(item, includeRoute).every(id => selected.has(id)) ? "ready" : "locked";
+};
+const statusLabels = {ready:"Disponible",locked:"Falta equipo",done:"Recogido"};
+const statusRank = {ready:0,locked:1,done:2};
+
+for (const [id, name] of [["all","Todas las zonas"], ...Object.entries(zones)]) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "zone-button";
+  button.dataset.zone = id;
+  button.append(name, document.createElement("span"));
+  button.addEventListener("click", () => {
+    zone = id;
+    update();
+  });
+  $("zones").append(button);
+}
+for (const [name, entries] of Object.entries(groups)) {
+  const group = document.createElement("fieldset");
+  group.className = "skill-group";
+  group.innerHTML = `<legend>${name}</legend>`;
+  for (const [id,[label, english]] of Object.entries(entries)) {
+    const option = document.createElement("label");
+    option.className = "skill-option";
+    option.title = english;
+    option.innerHTML = `<input type="checkbox" value="${id}"><span>${label}</span>`;
+    option.firstElementChild.addEventListener("change", event => {
+      setSkill(id,event.target.checked);
+      update();
+    });
+    group.append(option);
+  }
+  $("skills").append(group);
+}
+function card(item, state, includeRoute) {
+  const [typeLabel, typeClass] = types[item.type];
+  const source = guideSources[item.type];
+  const sourceAnchor = source.anchors?.[item.id] ?? source.anchor(item.id);
+  const localChips = item.local.map(id => `<span class="chip ${selected.has(id) ? "" : "missing"}"${selected.has(id) ? "" : ' title="Falta en tu inventario"'}>${skills[id][0]}</span>`).join("");
+  const route = item.route.filter(id => !item.local.includes(id));
+  const missing = requirements(item, includeRoute).filter(id => !selected.has(id));
+  const itemName = item.id === "m1" ? "Lanzamisiles inicial · +5" : item.id === "p1" ? "Bombas de energía iniciales · +4" : typeLabel;
+  return `<article class="card" data-status="${state}">
+    <div class="card-top"><span class="kind ${typeClass}">${itemName}</span><span class="status ${state}">${statusLabels[state]}</span></div>
+    <h3 id="room-${item.id}">${item.room}</h3>
+    <p>${item.tip}</p>
+    ${localChips ? `<div class="chips" aria-label="Equipo en la sala">${localChips}</div>` : '<p class="route">Sin equipo especial en la sala.</p>'}
+    ${route.length ? `<p class="route"><strong>Para llegar</strong> · ${words(route)}</p>` : ""}
+    ${item.optional.length ? `<p class="route"><strong>Opcional</strong> · ${words(item.optional)}</p>` : ""}
+    ${state === "locked" ? `<p class="route"><strong>Te falta</strong> · ${words(missing)}</p>` : ""}
+    <a class="source-link" href="${source.url}#${sourceAnchor}" target="_blank" rel="noopener noreferrer" aria-describedby="room-${item.id}">Ver fotos y detalles <span>· ${source.name}</span></a>
+    <label class="pickup"><input type="checkbox" data-pickup="${item.id}" ${state === "done" ? "checked" : ""} aria-labelledby="pickup-${item.id} room-${item.id}"><span id="pickup-${item.id}">Marcar como recogido</span></label>
+  </article>`;
+}
+
+function update() {
+  const includeRoute = $("include-route").checked;
+  const query = normalize($("query").value.trim());
+  const type = $("type").value;
+  const status = $("status").value;
+  const all = catalog.map(item => ({item, state:stateOf(item, includeRoute)}));
+  for (const button of $("zones").querySelectorAll("button")) {
+    const id = button.dataset.zone;
+    const items = id === "all" ? all : all.filter(row => row.item.zone === id);
+    const count = items.filter(row => row.state === "ready").length;
+    button.setAttribute("aria-pressed", String(zone === id));
+    button.lastElementChild.textContent = `${count} / ${items.length}`;
+    button.setAttribute("aria-label", `${id === "all" ? "Todas las zonas" : zones[id]}, ${count} disponibles de ${items.length}`);
+    button.title = `${count} disponibles de ${items.length}`;
+  }
+  $("skill-count").textContent = `${selected.size} / ${Object.keys(skills).length}`;
+  for (const check of $("skills").querySelectorAll("input")) check.checked = selected.has(check.value);
+  $("zone-title").textContent = zone === "all" ? "Todas las zonas" : zones[zone];
+  $("progress-value").textContent = `${collected.size} / ${catalog.length}`;
+  $("progress").style.setProperty("--angle", `${100 * collected.size / catalog.length}%`);
+
+  const matching = all.filter(({item,state}) =>
+    (zone === "all" || item.zone === zone) &&
+    (type === "all" || item.type === type) &&
+    (status === "all" || status === state || (status === "pending" && state !== "done")) &&
+    (!query || normalize(item.room).includes(query))
+  );
+  const ready = matching.filter(row => row.state === "ready").length;
+  $("result-count").textContent = `${matching.length} ${matching.length === 1 ? "objeto" : "objetos"} · ${ready} ${ready === 1 ? "disponible" : "disponibles"}`;
+  if (matching.length === 0) {
+    $("cards").innerHTML = '<div class="empty"><p>No hay objetos que coincidan con estos filtros.</p><button type="button" id="clear-filters">Quitar filtros</button></div>';
+  } else {
+    const sections = zone === "all" ? Object.keys(zones) : [zone];
+    $("cards").innerHTML = sections.map(id => {
+      const rows = matching.filter(row => row.item.zone === id);
+      if (!rows.length) return "";
+      rows.sort((a,b) => statusRank[a.state] - statusRank[b.state] || a.item.room.localeCompare(b.item.room));
+      const heading = zone === "all" ? `<h3 class="zone-heading">${zones[id]}</h3>` : "";
+      return heading + rows.map(({item,state}) => card(item,state,includeRoute)).join("");
+    }).join("");
+  }
+  persist();
+}
+$("filters").addEventListener("submit", event => event.preventDefault());
+$("query").addEventListener("input", update);
+for (const id of ["type","status","include-route"]) $(id).addEventListener("change", update);
+$("clear-skills").addEventListener("click", () => { selected.clear(); update(); });
+$("cards").addEventListener("click", event => {
+  if (event.target.id !== "clear-filters") return;
+  $("query").value = "";
+  $("type").value = "all";
+  $("status").value = "all";
+  update();
+  $("query").focus();
+});
+$("cards").addEventListener("change", event => {
+  const id = event.target.dataset.pickup;
+  if (!id) return;
+  if (event.target.checked) {
+    collected.add(id);
+    if (id === "m1") setSkill("missile", true);
+    if (id === "p1") setSkill("power", true);
+  } else {
+    collected.delete(id);
+  }
+  update();
+  const replacement = $("cards").querySelector(`[data-pickup="${id}"]`);
+  (replacement || $("status")).focus({preventScroll:true});
+});
+update();
+</script>
+</body>
+</html>
